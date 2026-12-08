@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi Bahtera Nabi Nuh a.s. & Petualangan Kapal Kesabaran - PAI SD Kelas 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        desert: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            800: '#92400e',
+                        },
+                        ocean: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        emeraldCustom: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    },
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #ecfdf5 100%);
+            min-height: 100vh;
+        }
+
+        /* IFP Mode (Interactive Flat Panel - Screen Scaling for Touchscreens) */
+        .ifp-mode {
+            font-size: 1.25rem;
+        }
+        .ifp-mode .btn-option {
+            min-height: 5rem;
+            font-size: 1.35rem;
+            padding: 1.25rem;
+        }
+        .ifp-mode .question-title {
+            font-size: 1.85rem;
+            line-height: 2.3rem;
+        }
+        .ifp-mode .pkg-btn {
+            padding: 1.25rem;
+            font-size: 1.2rem;
+        }
+
+        /* Custom Visual Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-touch {
+            touch-action: manipulation;
+            transition: all 0.15s ease;
+        }
+        .btn-touch:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen justify-between relative overflow-x-hidden antialiased">
+
+    <!-- TOP HEADER CONTROL BAR -->
+    <header class="w-full bg-white/85 backdrop-blur-md shadow-sm border-b border-sky-100 py-3 px-4 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <!-- Brand / Logo -->
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl">⛵</span>
+                <div>
+                    <h1 class="font-fredoka font-bold text-lg md:text-xl text-amber-900 leading-tight">Misi Bahtera & Kapal Kesabaran</h1>
+                    <p class="text-xs text-emerald-700 font-bold hidden sm:block">PAI & Budi Pekerti Kelas 2 SD • Kurikulum Merdeka</p>
+                </div>
+            </div>
+
+            <!-- Header Mode Switcher & Sound Toggle -->
+            <div class="flex items-center space-x-2 md:space-x-3">
+                <!-- Mode Switcher (IFP Touch Panel / Mobile Standard) -->
+                <button id="btnToggleIFP" onclick="toggleIFPMode()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs md:text-sm px-3 py-2 rounded-xl flex items-center space-x-1 border border-amber-300 transition shadow-sm">
+                    <span id="ifpIcon">📺</span>
+                    <span id="ifpLabel" class="hidden sm:inline">Mode Layar: Standard</span>
+                </button>
+
+                <!-- Audio Mute Button -->
+                <button id="btnSound" onclick="toggleAudio()" class="bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold p-2 md:px-3 md:py-2 rounded-xl flex items-center space-x-1 border border-sky-300 transition shadow-sm" title="Matikan/Hidupkan Efek Suara">
+                    <span id="soundIcon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN GAME CONTAINER -->
+    <main class="w-full max-w-4xl mx-auto p-4 md:p-6 flex-grow flex flex-col justify-center">
+
+        <!-- ================= LOBBY / START SCREEN ================= -->
+        <section id="screenLobby" class="animate-pop w-full glass-card rounded-3xl p-6 md:p-8 shadow-xl text-center border-t-8 border-amber-500 my-auto">
+            
+            <!-- Floating Graphic Illustration -->
+            <div class="relative w-full max-w-xs mx-auto mb-4 animate-float">
+                <svg viewBox="0 0 200 120" class="w-full h-auto drop-shadow-md">
+                    <!-- Sun & Cloud -->
+                    <circle cx="160" cy="35" r="22" fill="#FBBF24"/>
+                    <path d="M 20 40 Q 30 25 50 30 Q 65 20 80 30 Q 90 40 70 45 Z" fill="#E0F2FE"/>
+                    <path d="M 120 45 Q 130 30 150 35 Q 165 25 180 35 Z" fill="#FFFFFF" opacity="0.8"/>
+                    <!-- Hills -->
+                    <path d="M 0 100 Q 60 70 120 85 T 200 80 L 200 120 L 0 120 Z" fill="#FDE68A"/>
+                    <!-- Compass & Ark Wooden Boat -->
+                    <path d="M 40 85 L 160 85 L 140 110 L 60 110 Z" fill="#713F12" stroke="#451A03" stroke-width="3"/>
+                    <rect x="70" y="65" width="60" height="20" rx="3" fill="#A16207" stroke="#451A03" stroke-width="2"/>
+                    <polygon points="100,45 85,65 115,65" fill="#D97706"/>
+                    <path d="M 45 88 L 155 88" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>
+                    <!-- Ocean Waves -->
+                    <path d="M 0 108 Q 20 103 40 108 T 80 108 T 120 108 T 160 108 T 200 108 L 200 120 L 0 120 Z" fill="#0EA5E9" opacity="0.8"/>
+                </svg>
+            </div>
+
+            <h2 class="font-fredoka text-2xl md:text-4xl text-amber-900 font-bold mb-1">Misi Bahtera & Kapal Kesabaran</h2>
+            <p class="text-emerald-800 font-bold text-xs md:text-sm mb-4">Kuis Interaktif PAI & Budi Pekerti Kelas 2 SD</p>
+            
+            <p class="text-slate-600 font-medium text-xs md:text-base max-w-xl mx-auto mb-6">
+                Mari meneladani 5 sikap mulia Nabi Nuh a.s. (<strong>Sabar, Taat, Bertanggung Jawab, Pantang Menyerah, dan Tawakal</strong>) serta menguji ingatanmu tentang film petualangan bersama Pak Budi, Fadil, Zaki, Aisyah, dan Hana!
+            </p>
+
+            <!-- Name Input Field -->
+            <div class="max-w-md mx-auto mb-5 text-left">
+                <label for="playerName" class="block font-bold text-slate-700 text-xs md:text-sm mb-1">Nama Siswa / Nama Kelompok:</label>
+                <div class="relative">
+                    <input type="text" id="playerName" value="Pejuang Kesabaran" placeholder="Masukkan namamu..." class="w-full text-base md:text-lg font-bold px-4 py-3 rounded-2xl border-2 border-sky-300 focus:border-amber-500 focus:ring-4 focus:ring-amber-200 outline-none text-amber-900 bg-white shadow-inner">
+                    <span class="absolute right-4 top-3 text-xl">✏️</span>
+                </div>
+            </div>
+
+            <!-- Quiz Package Selector -->
+            <div class="max-w-md mx-auto mb-6 text-left">
+                <label class="block font-bold text-slate-700 text-xs md:text-sm mb-2">Pilih Mode Paket Misi:</label>
+                <div class="grid grid-cols-1 gap-2.5">
+                    <button type="button" onclick="selectPackage('all')" id="pkgBtnAll" class="pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 font-bold text-slate-800 flex items-center justify-between transition">
+                        <div>
+                            <div class="font-fredoka text-amber-900 text-sm md:text-base">🌟 Semua Misi (20 Soal Lengkap)</div>
+                            <div class="text-xs text-slate-600 font-medium">Gabungan Kisah Nabi Nuh a.s. & Film Animasi Kapal Kesabaran</div>
+                        </div>
+                        <span id="badgeAllCheck" class="text-xl">✅</span>
+                    </button>
+
+                    <button type="button" onclick="selectPackage('kisah')" id="pkgBtnKisah" class="pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:bg-sky-50 font-bold text-slate-800 flex items-center justify-between transition">
+                        <div>
+                            <div class="font-fredoka text-sky-900 text-sm md:text-base">📖 Misi 1: Kisah Nabi Nuh a.s. (10 Soal)</div>
+                            <div class="text-xs text-slate-600 font-medium">Fokus alur sejarah, mukjizat bahtera, & sifat kesabaran</div>
+                        </div>
+                        <span id="badgeKisahCheck" class="text-xl opacity-0">✅</span>
+                    </button>
+
+                    <button type="button" onclick="selectPackage('film')" id="pkgBtnFilm" class="pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:bg-emerald-50 font-bold text-slate-800 flex items-center justify-between transition">
+                        <div>
+                            <div class="font-fredoka text-emerald-900 text-sm md:text-base">🎬 Misi 2: Film Kapal Kesabaran (10 Soal)</div>
+                            <div class="text-xs text-slate-600 font-medium">Petualangan waktu Pak Budi & murid-murid kelas 2</div>
+                        </div>
+                        <span id="badgeFilmCheck" class="text-xl opacity-0">✅</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Start Button -->
+            <button onclick="startGame()" class="btn-touch w-full max-w-md bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-fredoka font-bold text-xl md:text-2xl py-4 px-8 rounded-2xl shadow-lg border-b-4 border-amber-800 hover:shadow-xl transform active:translate-y-1 transition">
+                🚀 Mulai Petualangan Misi!
+            </button>
+        </section>
+
+
+        <!-- ================= QUIZ SCREEN ================= -->
+        <section id="screenQuiz" class="hidden flex-col w-full space-y-4">
+
+            <!-- Top Progress Map Card -->
+            <div class="glass-card rounded-2xl p-4 shadow-md border-b-4 border-sky-400">
+                <!-- Progress Metadata -->
+                <div class="flex justify-between items-center mb-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span id="badgeSource" class="bg-amber-100 text-amber-900 font-bold text-[11px] md:text-xs px-2.5 py-1 rounded-full border border-amber-300">
+                            📖 Kisah Nabi Nuh a.s.
+                        </span>
+                        <span id="badgeCognitive" class="bg-purple-100 text-purple-800 font-bold text-[11px] md:text-xs px-2.5 py-1 rounded-full border border-purple-300">
+                            C1 - Mengingat
+                        </span>
+                        <span class="text-xs font-bold text-slate-600 ml-1">Soal <span id="qCurrent">1</span> / <span id="qTotal">20</span></span>
+                    </div>
+
+                    <div class="flex items-center space-x-3">
+                        <!-- Streak Indicator -->
+                        <div id="comboContainer" class="hidden items-center space-x-1 bg-amber-100 border border-amber-300 text-amber-800 font-bold text-xs px-2.5 py-1 rounded-full animate-bounce">
+                            <span>🔥</span>
+                            <span id="comboText">2x Streak!</span>
+                        </div>
+                        <!-- Current Score -->
+                        <div class="font-fredoka font-bold text-lg text-amber-700 flex items-center space-x-1">
+                            <span>⭐</span>
+                            <span id="scoreText">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Ark Progress Bar (Boat moving towards Mt. Judi) -->
+                <div class="relative w-full bg-slate-200 h-6 rounded-full overflow-hidden border border-slate-300">
+                    <div id="progressFill" class="bg-gradient-to-r from-amber-400 to-sky-500 h-full w-0 transition-all duration-500"></div>
+                    <!-- Moving Ark Icon -->
+                    <div id="arkIcon" class="absolute top-0 transform -translate-x-1/2 transition-all duration-500 text-xl leading-none" style="left: 0%;">
+                        ⛵
+                    </div>
+                    <!-- Goal Marker: Bukit Judi -->
+                    <div class="absolute right-1 top-0 text-[11px] font-bold text-amber-900" title="Bukit Judi">
+                        ⛰️ Bukit Judi
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 md:p-7 shadow-xl border-t-4 border-amber-500">
+                
+                <!-- Question Number & Text -->
+                <div class="flex items-start space-x-3 mb-5">
+                    <span class="bg-amber-500 text-white font-fredoka font-bold text-base md:text-lg w-9 h-9 md:w-10 md:h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-md">
+                        <span id="qNumBadge">1</span>
+                    </span>
+                    <h3 id="questionText" class="question-title font-fredoka font-semibold text-base md:text-xl text-slate-800 leading-snug">
+                        Memuat pertanyaan...
+                    </h3>
+                </div>
+
+                <!-- Hint Toggle Button -->
+                <div class="mb-5">
+                    <button id="btnHint" onclick="toggleHint()" class="text-xs md:text-sm font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-300 px-3.5 py-1.5 rounded-xl flex items-center space-x-1.5 transition">
+                        <span>💡</span>
+                        <span>Buka Petunjuk / Klue</span>
+                    </button>
+                    <div id="hintBox" class="hidden mt-2 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs md:text-sm text-amber-900">
+                        <span class="font-bold">Petunjuk Guru:</span> <span id="hintText">...</span>
+                    </div>
+                </div>
+
+                <!-- Answer Options (4 Touch Buttons) -->
+                <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                    <!-- Dynamic rendering -->
+                </div>
+
+                <!-- Immediate Pedagogical Feedback Box -->
+                <div id="feedbackBox" class="hidden mt-6 p-4 md:p-5 rounded-2xl border-2 animate-pop">
+                    <div class="flex items-center space-x-2 font-fredoka font-bold text-base md:text-lg mb-1">
+                        <span id="feedbackIcon">✅</span>
+                        <span id="feedbackTitle">Jawaban Tepat!</span>
+                    </div>
+                    <p id="feedbackText" class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                        Penjelasan hikmah pelajaran PAI...
+                    </p>
+                    
+                    <button id="btnNext" onclick="nextQuestion()" class="btn-touch mt-4 w-full bg-slate-900 hover:bg-slate-800 text-white font-fredoka font-bold text-base py-3 px-6 rounded-xl shadow-md flex items-center justify-center space-x-2">
+                        <span>Lanjut ke Soal Berikutnya</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= RESULTS & CERTIFICATE SCREEN ================= -->
+        <section id="screenResult" class="hidden animate-pop w-full glass-card rounded-3xl p-6 md:p-8 shadow-2xl text-center border-t-8 border-sky-500 my-auto">
+            
+            <div class="text-5xl mb-1" id="resultEmoji">🏆</div>
+            <h2 class="font-fredoka text-2xl md:text-3xl font-bold text-slate-800 mb-1">Misi Bahtera Selesai!</h2>
+            <p class="text-slate-600 text-xs md:text-sm mb-4">Hebat sekali, <span id="resPlayerName" class="font-bold text-amber-800">Pejuang Kesabaran</span>!</p>
+
+            <!-- Rating Stars -->
+            <div id="starsContainer" class="flex justify-center space-x-2 text-3xl md:text-4xl mb-4">
+                <span>⭐</span><span>⭐</span><span>⭐</span>
+            </div>
+
+            <!-- Score Summary Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-lg mx-auto mb-6">
+                <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
+                    <div class="text-xs text-amber-700 font-bold">Total Skor</div>
+                    <div id="resScore" class="font-fredoka font-bold text-2xl text-amber-900">0</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl">
+                    <div class="text-xs text-emerald-700 font-bold">Benar</div>
+                    <div id="resCorrect" class="font-fredoka font-bold text-2xl text-emerald-800">0 / 20</div>
+                </div>
+                <div class="bg-purple-50 border border-purple-200 p-3 rounded-2xl col-span-2 sm:col-span-1">
+                    <div class="text-xs text-purple-700 font-bold">Predikat Akhlak</div>
+                    <div id="resBadge" class="font-fredoka font-bold text-xs md:text-sm text-purple-900 mt-1">Teladan Sabar</div>
+                </div>
+            </div>
+
+            <!-- Competency Breakdown (3 Categories) -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left max-w-lg mx-auto mb-6 text-xs md:text-sm">
+                <h4 class="font-fredoka font-bold text-slate-800 mb-2 flex items-center space-x-1">
+                    <span>📊</span>
+                    <span>Evaluasi Capaian Pembelajaran:</span>
+                </h4>
+                <div class="space-y-2.5">
+                    <div>
+                        <div class="flex justify-between font-bold text-slate-700 text-xs">
+                            <span>📖 Pemahaman Kisah Nabi Nuh a.s.</span>
+                            <span id="scoreKisah">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mt-1">
+                            <div id="barKisah" class="bg-sky-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold text-slate-700 text-xs">
+                            <span>🎬 Alur Film Animasi Kapal Kesabaran</span>
+                            <span id="scoreFilm">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mt-1">
+                            <div id="barFilm" class="bg-amber-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold text-slate-700 text-xs">
+                            <span>🌱 Penerapan Sikap Teladan (Sabar & Taat)</span>
+                            <span id="scoreSikap">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden mt-1">
+                            <div id="barSikap" class="bg-emerald-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reflection Message -->
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 text-left max-w-lg mx-auto mb-6">
+                <div class="font-fredoka font-bold text-sky-900 text-sm mb-1 flex items-center space-x-1">
+                    <span>🌱</span>
+                    <span>Refleksi 5 Sifat Mulia Nabi Nuh a.s.:</span>
+                </div>
+                <p id="reflectionText" class="text-xs md:text-sm text-slate-700 leading-relaxed italic">
+                    "Selalu <strong>Sabar, Taat kepada Allah, Bertanggung Jawab, Pantang Menyerah, dan Tawakal</strong> dalam berbuat kebaikan sehari-hari!"
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center gap-3 max-w-lg mx-auto">
+                <button onclick="showReviewModal()" class="btn-touch bg-purple-600 hover:bg-purple-700 text-white font-fredoka font-bold py-3 px-4 rounded-2xl shadow-md text-xs md:text-sm">
+                    🔍 Ulas Pembahasan
+                </button>
+                <button onclick="generateCertificate()" class="btn-touch bg-emerald-600 hover:bg-emerald-700 text-white font-fredoka font-bold py-3 px-4 rounded-2xl shadow-md text-xs md:text-sm">
+                    📜 Certificate Digital
+                </button>
+                <button onclick="restartGame()" class="btn-touch bg-amber-500 hover:bg-amber-600 text-white font-fredoka font-bold py-3 px-4 rounded-2xl shadow-md text-xs md:text-sm">
+                    🔄 Main Lagi
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL REVIEW PEMBAHASAN -->
+    <div id="modalReview" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border-t-8 border-purple-500 overflow-hidden">
+            <div class="p-4 bg-purple-100 border-b border-purple-200 flex justify-between items-center">
+                <h3 class="font-fredoka font-bold text-purple-900 text-base md:text-lg">🔍 Pembahasan Soal Misi</h3>
+                <button onclick="closeReviewModal()" class="text-slate-500 hover:text-slate-800 font-bold text-xl px-2">✕</button>
+            </div>
+            <div id="reviewList" class="p-4 overflow-y-auto space-y-4 flex-grow text-left text-xs md:text-sm">
+                <!-- Dynamically rendered content -->
+            </div>
+            <div class="p-3 bg-slate-50 border-t border-slate-200 text-right">
+                <button onclick="closeReviewModal()" class="bg-purple-600 text-white font-bold px-5 py-2 rounded-xl text-xs md:text-sm">Tutup Pembahasan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SERTIFIKAT DIGITAL -->
+    <div id="modalCert" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-card bg-white rounded-3xl max-w-xl w-full p-6 text-center border-8 border-amber-400 shadow-2xl relative overflow-hidden">
+            <div class="border-2 border-dashed border-amber-300 p-6 rounded-2xl">
+                <div class="text-4xl mb-1">📜</div>
+                <h3 class="font-fredoka font-bold text-amber-900 text-xl md:text-2xl uppercase tracking-wider">Sertifikat Penghargaan</h3>
+                <p class="text-xs text-slate-500 mb-4">Mata Pelajaran PAI & Budi Pekerti SD</p>
+
+                <p class="text-xs text-slate-600">Diberikan kepada Pejuang Kesabaran Cilik:</p>
+                <h2 id="certName" class="font-fredoka font-bold text-xl md:text-2xl text-sky-800 my-2 underline decoration-amber-400 decoration-4">Siswa Teladan</h2>
+
+                <p class="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed mb-3">
+                    Telah sukses menyelesaikan Misi Kuis Interaktif <strong>"Kisah Nabi Nuh a.s. & Kapal Kesabaran"</strong> dengan Predikat Istimewa:
+                </p>
+
+                <div id="certBadge" class="inline-block bg-amber-100 text-amber-900 font-fredoka font-bold text-xs md:text-sm px-4 py-2 rounded-full border-2 border-amber-400 mb-4">
+                    🏆 Pejuang Bahtera Sabar
+                </div>
+
+                <div class="flex justify-between items-end mt-2 pt-3 border-t border-amber-200 text-left text-[10px] md:text-xs text-slate-500">
+                    <div>
+                        <p>Tanggal: <span id="certDate">24 November 2026</span></p>
+                        <p>Nilai Akhir: <span id="certScore" class="font-bold text-amber-800">100</span> / 100</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-700">Guru PAI Kelas 2 SD</p>
+                        <div class="h-5"></div>
+                        <p class="italic">(Kurikulum Merdeka)</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeCertModal()" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-fredoka font-bold px-6 py-2 rounded-xl text-xs md:text-sm shadow">
+                Tutup & Simpan
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER CREDIT -->
+    <footer class="w-full text-center py-3 text-xs text-slate-500 font-medium bg-white/40">
+        Media Pembelajaran Digital PAI SD Kelas 2 • Kurikulum Merdeka • Ramah Touchscreen IFP & Smartphone
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* ================= FULL DATASET (20 QUESTIONS) ================= */
+        const fullQuizDataset = [
+            // --- BAGIAN A: KISAH NABI NUH A.S. (Q1 - Q10) ---
+            {
+                id: 1,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Kisah",
+                cognitive: "C1 - Mengingat",
+                question: "Nabi Nuh a.s. diutus oleh Allah Swt. untuk berdakwah kepada kaumnya yang memiliki kebiasaan buruk, yaitu ....",
+                options: [
+                    "Suka bersedekah kepada fakir miskin",
+                    "Menyembah patung berhala buatan mereka sendiri",
+                    "Rajin beribadah di masjid",
+                    "Saling tolong-menolong dalam kebaikan"
+                ],
+                correct: 1,
+                hint: "Kaum Nabi Nuh a.s. tidak menyembah Allah Swt., melainkan benda mati yang mereka buat dari batu dan kayu.",
+                feedback: "Kaum Nabi Nuh a.s. tersesat karena menyembah patung berhala buatan mereka sendiri yang tidak dapat memberi manfaat atau mudarat."
+            },
+            {
+                id: 2,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Sikap",
+                cognitive: "C2 - Memahami",
+                question: "Selama berdakwah ratusan tahun, Nabi Nuh a.s. sering dicaci maki dan dianggap gila oleh kaumnya. Sikap teladan utama yang ditunjukkan Nabi Nuh a.s. adalah ....",
+                options: [
+                    "Marah dan membalas ejekan mereka",
+                    "Pergi meninggalkan kaumnya begitu saja",
+                    "Sabar, tabah, dan tetap berdakwah tanpa menyerah",
+                    "Berhenti mengajak orang berbuat baik"
+                ],
+                correct: 2,
+                hint: "Nabi Nuh a.s. termasuk rasul Ulul 'Azmi yang memiliki keteguhan hati luar biasa.",
+                feedback: "Nabi Nuh a.s. senantiasa sabar, tabah, dan tidak pernah menyerah berdakwah mengajak kaumnya kembali menyembah Allah Swt."
+            },
+            {
+                id: 3,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Kisah",
+                cognitive: "C1 - Mengingat",
+                question: "Setelah kaumnya tetap membangkang, Allah Swt. memerintahkan Nabi Nuh a.s. untuk membuat sebuah ....",
+                options: [
+                    "Istana batu yang megah",
+                    "Kapal atau bahtera kayu yang sangat besar",
+                    "Benteng pertahanan dari besi",
+                    "Jembatan penyeberangan sungai"
+                ],
+                correct: 1,
+                hint: "Kendaraan ini nantinya akan mengapung di atas air saat banjir besar datang.",
+                feedback: "Allah Swt. memerintahkan Nabi Nuh a.s. membuat bahtera kayu yang sangat besar sebagai sarana penyelamatan orang-orang yang beriman."
+            },
+            {
+                id: 4,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Kisah",
+                cognitive: "C1 - Mengingat",
+                question: "Ketika Nabi Nuh a.s. membuat bahtera di daratan yang jauh dari laut, reaksi kaumnya yang kafir adalah ....",
+                options: [
+                    "Ikut membantu memotong kayu",
+                    "Meminta maaf dan segera beriman",
+                    "Menertawakan dan mengejek Nabi Nuh a.s.",
+                    "Membawakan makanan dan minuman"
+                ],
+                correct: 2,
+                hint: "Mereka menganggap aneh membuat kapal besar di tempat yang tidak ada airnya.",
+                feedback: "Kaum kafir menertawakan dan mengejek Nabi Nuh a.s. karena kesombongan mereka, tanpa tahu perintah Allah Swt. pasti terjadi."
+            },
+            {
+                id: 5,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Kisah",
+                cognitive: "C1 - Mengingat",
+                question: "Siapa saja yang diperintahkan Allah Swt. untuk naik ke dalam bahtera Nabi Nuh a.s. sebelum banjir besar datang?",
+                options: [
+                    "Seluruh penduduk negeri tanpa terkecuali",
+                    "Hanya Nabi Nuh a.s. seorang diri",
+                    "Orang-orang beriman dan hewan-hewan secara berpasangan",
+                    "Para pembuat patung berhala"
+                ],
+                correct: 2,
+                hint: "Selain pengikut Nabi Nuh a.s. yang taat, ada makhluk ciptaan Allah lainnya yang diselamatkan berpasang-pasangan.",
+                feedback: "Allah Swt. menyelamatkan orang-orang yang beriman serta memerintahkan membawa hewan secara berpasangan untuk menjaga kelestarian makhluk hidup."
+            },
+            {
+                id: 6,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Kisah",
+                cognitive: "C1 - Mengingat",
+                question: "Putra Nabi Nuh a.s. yang menolak ajakan ayahnya untuk beriman dan naik ke bahtera bernama ....",
+                options: [
+                    "Kan'an",
+                    "Habil",
+                    "Ismail",
+                    "Yusuf"
+                ],
+                correct: 0,
+                hint: "Namanya diawali huruf K dan ia memilih lari ke arah gunung.",
+                feedback: "Kan'an adalah putra Nabi Nuh a.s. yang durhaka dan menolak ajakan ayahnya untuk beriman hingga akhirnya tenggelam."
+            },
+            {
+                id: 7,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Kisah",
+                cognitive: "C1 - Mengingat",
+                question: "Ketika melihat gelombang air mulai meninggi, Kan'an berkata bahwa ia akan selamat dengan cara ....",
+                options: [
+                    "Berenang menuju pulau seberang",
+                    "Berlindung ke puncak gunung yang tinggi",
+                    "Membuat rakit kecil dari bambu",
+                    "Masuk ke dalam rumah batu"
+                ],
+                correct: 1,
+                hint: "Ia mengira tempat yang paling tinggi di daratan tidak akan terjangkau air banjir.",
+                feedback: "Kan'an mengira puncak gunung bisa menyelamatkannya. Padahal tidak ada perlindungan dari azab Allah Swt. kecuali bagi yang diberi rahmat."
+            },
+            {
+                id: 8,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Sikap",
+                cognitive: "C3 - Menerapkan",
+                question: "Aisyah diejek oleh beberapa teman karena rajin beribadah dan jujur saat ulangan. Sikap Aisyah yang meneladani Nabi Nuh a.s. adalah ....",
+                options: [
+                    "Ikut menyontek agar tidak diejek lagi",
+                    "Memarahi teman-temannya dengan kata-kata kasar",
+                    "Tetap sabar, teguh berbuat jujur, dan mendoakan kebaikan",
+                    "Tidak mau masuk sekolah lagi"
+                ],
+                correct: 2,
+                hint: "Ingat bagaimana Nabi Nuh a.s. bersikap saat diejek kaumnya ketika melakukan perintah Allah.",
+                feedback: "Meneladani Nabi Nuh a.s. berarti tetap sabar dan teguh menjalankan kebaikan (jujur dan rajin ibadah) meskipun diejek orang lain."
+            },
+            {
+                id: 9,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Sikap",
+                cognitive: "C2 - Memahami",
+                question: "Pelajaran penting tentang hubungan anak dan orang tua dari kisah Kan'an adalah ....",
+                options: [
+                    "Anak boleh membantah orang tua jika merasa lebih pintar",
+                    "Patuh pada nasihat baik orang tua membawa keselamatan dunia akhirat",
+                    "Kekuatan fisik lebih penting daripada nasihat orang tua",
+                    "Orang tua harus selalu menuruti keinginan anak"
+                ],
+                correct: 1,
+                hint: "Nasihat orang tua yang mengajak pada kebaikan adalah wujud kasih sayang agar anak selamat.",
+                feedback: "Mematuhi nasihat kebaikan dari orang tua membawa keselamatan, sedangkan membantah orang tua seperti Kan'an mendatangkan penyesalan."
+            },
+            {
+                id: 10,
+                source: "Kisah Nabi Nuh a.s.",
+                category: "Kisah",
+                cognitive: "C1 - Mengingat",
+                question: "Setelah banjir besar surut atas perintah Allah Swt., bahtera Nabi Nuh a.s. berlabuh dengan selamat di ....",
+                options: [
+                    "Lembah Uhud",
+                    "Bukit Judi",
+                    "Padang Arafah",
+                    "Gunung Sinai"
+                ],
+                correct: 1,
+                hint: "Nama tempat berlabuhnya bahtera Nabi Nuh a.s. disebutkan dalam Al-Qur'an Surah Hud ayat 44.",
+                feedback: "Atas izin Allah Swt., air surut dan bahtera Nabi Nuh a.s. berlabuh dengan selamat di Bukit Judi."
+            },
+
+            // --- BAGIAN B: FILM ANIMASI "KAPAL KESABARAN" (Q11 - Q20) ---
+            {
+                id: 11,
+                source: "Film Kapal Kesabaran",
+                category: "Film",
+                cognitive: "C1 - Mengingat",
+                question: "Di awal cerita film 'Kapal Kesabaran', apa tugas kerajinan yang diminta Pak Budi untuk dibuat oleh Fadil, Zaki, Aisyah, dan Hana di kelas?",
+                options: [
+                    "Miniatur rumah adat dari tanah liat",
+                    "Miniatur kapal dari kardus dan stik kayu",
+                    "Layang-layang kertas warna-warni",
+                    "Patung hewan dari plastisin"
+                ],
+                correct: 1,
+                hint: "Tugas kerajinan ini berhubungan langsung dengan kisah kendaraan besar Nabi Nuh a.s.",
+                feedback: "Pak Budi meminta murid-murid membuat miniatur kapal dari kardus dan stik kayu sebagai pengantar pembelajaran kisah keteladanan."
+            },
+            {
+                id: 12,
+                source: "Film Kapal Kesabaran",
+                category: "Film",
+                cognitive: "C1 - Mengingat",
+                question: "Saat potongan kardus kapal miliknya lepas, Fadil sempat mengeluh karena merasa susah. Benda milik Pak Budi yang kemudian bercahaya dan membuka portal waktu menuju masa lampau adalah ....",
+                options: [
+                    "Buku cerita bergambar",
+                    "Jam dinding kelas",
+                    "Kompas kayu tua berukir gambar kapal",
+                    "Kotak pensil ajaib"
+                ],
+                correct: 2,
+                hint: "Alat penunjuk arah kuno yang terbuat dari kayu dan memancarkan cahaya biru keemasan.",
+                feedback: "Kompas kayu tua berukir gambar kapal milik Pak Budi bercahaya ajaib dan membuka portal waktu untuk mengajak mereka belajar dari masa lalu."
+            },
+            {
+                id: 13,
+                source: "Film Kapal Kesabaran",
+                category: "Film",
+                cognitive: "C1 - Mengingat",
+                question: "Dalam penjelasan Pak Budi di film animasi, berapa lama Nabi Nuh a.s. berdakwah dengan penuh kesabaran mengajak kaumnya menyembah Allah Swt.?",
+                options: [
+                    "40 tahun",
+                    "100 tahun",
+                    "500 tahun",
+                    "950 tahun"
+                ],
+                correct: 3,
+                hint: "Waktunya hampir seribu tahun, tepatnya sembilan ratus lima puluh tahun!",
+                feedback: "Nabi Nuh a.s. berdakwah selama 950 tahun dengan luar biasa sabar meskipun banyak kaumnya menolak dan mengejek."
+            },
+            {
+                id: 14,
+                source: "Film Kapal Kesabaran",
+                category: "Film",
+                cognitive: "C2 - Memahami",
+                question: "Peristiwa banjir besar pada zaman Nabi Nuh a.s. yang dijelaskan Pak Budi dalam film terjadi karena ....",
+                options: [
+                    "Sungai meluap karena bendungan rusak",
+                    "Hujan turun sangat deras selama 40 hari dan air juga keluar dari dalam bumi",
+                    "Salju di puncak gunung mencair bersamaan",
+                    "Air laut pasang karena gerhana bulan"
+                ],
+                correct: 1,
+                hint: "Air datang dari dua arah: dari langit selama puluhan hari dan memancar dari dalam tanah.",
+                feedback: "Atas kuasa Allah Swt., hujan deras turun selama 40 hari dan air memancar dari bumi hingga menenggelamkan daratan."
+            },
+            {
+                id: 15,
+                source: "Film Kapal Kesabaran",
+                category: "Film",
+                cognitive: "C1 - Mengingat",
+                question: "Ketika melihat hewan-hewan seperti domba, kambing, kelinci, dan burung berjalan masuk ke dalam bahtera, Hana tampak sangat gembira karena hewan-hewan itu masuk secara ....",
+                options: [
+                    "Berlarian saling mendahului",
+                    "Berpasangan dan tertib",
+                    "Terbang di atas atap kapal",
+                    "Digendong satu per satu"
+                ],
+                correct: 1,
+                hint: "Setiap jenis hewan masuk berdua-dua dengan sangat tenang.",
+                feedback: "Hewan-hewan memasuki bahtera secara berpasangan dan tertib, serta dirawat dengan penuh rasa tanggung jawab."
+            },
+            {
+                id: 16,
+                source: "Film Kapal Kesabaran",
+                category: "Sikap",
+                cognitive: "C2 - Memahami",
+                question: "Saat berada di dalam bahtera ketika di luar hujan lebat dan gelombang air tinggi, apa yang dilakukan Pak Budi dan keempat muridnya?",
+                options: [
+                    "Menangis ketakutan di pojok kapal",
+                    "Bermain kejar-kejaran di dek kapal",
+                    "Duduk tenang sambil mengangkat tangan berdoa dan bertawakal kepada Allah",
+                    "Membuka pintu kapal untuk melihat ombak"
+                ],
+                correct: 2,
+                hint: "Mereka berserah diri kepada Allah Swt. dengan menengadahkan tangan memohon perlindungan.",
+                feedback: "Saat menghadapi situasi sulit atau bahaya, kita diajarkan untuk tenang, mengangkat tangan berdoa, dan bertawakal (berserah diri) kepada Allah Swt."
+            },
+            {
+                id: 17,
+                source: "Film Kapal Kesabaran",
+                category: "Film",
+                cognitive: "C1 - Mengingat",
+                question: "Pemandangan indah apa yang muncul di langit cerah ketika banjir telah surut dan bahtera berlabuh dengan selamat di daratan kering?",
+                options: [
+                    "Bintang jatuh dan bulan purnama",
+                    "Pelangi yang indah dan tumbuhan hijau mulai tumbuh kembali",
+                    "Salju putih turun menutupi bukit",
+                    "Kembang api berwarna-warni"
+                ],
+                correct: 1,
+                hint: "Lengkungan warna-warni di langit setelah hujan reda tanda kehidupan baru dimulai.",
+                feedback: "Setelah air banjir surut, muncul pelangi yang sangat indah di langit dan pepohonan hijau kembali tumbuh membawa suasana kedamaian."
+            },
+            {
+                id: 18,
+                source: "Film Kapal Kesabaran",
+                category: "Sikap",
+                cognitive: "C2 - Memahami",
+                question: "Setelah kembali dari petualangan waktu ke ruang kelas, perubahan sikap apa yang ditunjukkan Fadil terhadap miniatur kapalnya?",
+                options: [
+                    "Fadil membuang kardusnya karena masih merasa sulit",
+                    "Fadil meminta Pak Budi yang membuatkannya",
+                    "Fadil kembali bersemangat dan mengajak teman-teman bekerja sama menyelesaikannya",
+                    "Fadil mengganti tugasnya dengan menggambar saja"
+                ],
+                correct: 2,
+                hint: "Fadil meneladani sifat pantang menyerah Nabi Nuh a.s. dan bekerja sama dengan Zaki, Aisyah, serta Hana.",
+                feedback: "Belajar dari kesabaran Nabi Nuh a.s. membuat Fadil bangkit bersemangat, pantang menyerah, dan mau bekerja sama hingga karyanya selesai."
+            },
+            {
+                id: 19,
+                source: "Film Kapal Kesabaran",
+                category: "Film",
+                cognitive: "C1 - Mengingat",
+                question: "Di akhir petualangan, Pak Budi merangkum 5 pelajaran utama dari kisah Nabi Nuh a.s., yaitu belajar untuk ....",
+                options: [
+                    "Sabar, taat, bertanggung jawab, pantang menyerah, dan tawakal",
+                    "Cepat marah, terburu-buru, kuat, kaya, dan terkenal",
+                    "Berlari cepat, berenang, memanjat, bernyanyi, dan melukis",
+                    "Diam saja, menyendiri, takut, ragu, dan menyerah"
+                ],
+                correct: 0,
+                hint: "Ada lima sifat terpuji yang diucapkan Pak Budi saat berdiri di padang hijau dekat bahtera.",
+                feedback: "Lima keteladanan utama Nabi Nuh a.s. adalah: Sabar, Taat kepada Allah, Bertanggung jawab, Pantang menyerah, dan Tawakal."
+            },
+            {
+                id: 20,
+                source: "Film Kapal Kesabaran",
+                category: "Sikap",
+                cognitive: "C3 - Menerapkan",
+                question: "Zaki merasa kesulitan saat belajar membaca Iqra dan menulis huruf hijaiyah karena sering salah. Jika Zaki meneladani sikap Fadil dan Nabi Nuh a.s., tindakan yang sebaiknya Zaki lakukan adalah ....",
+                options: [
+                    "Menutup buku Iqra dan berhenti belajar mengaji",
+                    "Marah-marah dan menyobek kertas tulisannya",
+                    "Tetap sabar berlatih pelan-pelan dan tidak mudah menyerah",
+                    "Menyuruh kakaknya mengerjakan tugas menulisnya"
+                ],
+                correct: 2,
+                hint: "Ingat pesan Pak Budi: 'Kita tidak boleh mudah menyerah.'",
+                feedback: "Ketika menghadapi kesulitan belajar, sikap terbaik adalah terus bersabar, berlatih perlahan, dan pantang menyerah hingga bisa!"
+            }
+        ];
+
+        /* ================= GAME STATE ================= */
+        let activeQuizQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let comboStreak = 0;
+        let isAnswered = false;
+        let audioMuted = false;
+        let isIFPMode = false;
+        let selectedPackageMode = 'all'; // 'all', 'kisah', 'film'
+        let userAnswers = [];
+
+        // Web Audio API Synthesizer
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (audioMuted) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(850, now + 0.07);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'correct') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'fanfare') {
+                    const notes = [440, 554.37, 659.25, 880];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'square';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        gain.gain.setValueAtTime(0.15, now + idx * 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.12);
+                        osc.stop(now + idx * 0.12 + 0.35);
+                    });
+                }
+            } catch (e) {
+                console.log("Audio play error:", e);
+            }
+        }
+
+        /* ================= MODE & PACKAGE SELECTION ================= */
+        function toggleAudio() {
+            audioMuted = !audioMuted;
+            document.getElementById('soundIcon').innerText = audioMuted ? '🔇' : '🔊';
+        }
+
+        function toggleIFPMode() {
+            isIFPMode = !isIFPMode;
+            if (isIFPMode) {
+                document.body.classList.add('ifp-mode');
+                document.getElementById('ifpIcon').innerText = '📺';
+                document.getElementById('ifpLabel').innerText = 'Mode Layar: IFP Besar';
+                document.getElementById('btnToggleIFP').classList.replace('bg-amber-100', 'bg-amber-300');
+            } else {
+                document.body.classList.remove('ifp-mode');
+                document.getElementById('ifpIcon').innerText = '📱';
+                document.getElementById('ifpLabel').innerText = 'Mode Layar: Standard';
+                document.getElementById('btnToggleIFP').classList.replace('bg-amber-300', 'bg-amber-100');
+            }
+            playSound('click');
+        }
+
+        function selectPackage(pkg) {
+            playSound('click');
+            selectedPackageMode = pkg;
+            
+            // UI classes reset
+            const btnAll = document.getElementById('pkgBtnAll');
+            const btnKisah = document.getElementById('pkgBtnKisah');
+            const btnFilm = document.getElementById('pkgBtnFilm');
+
+            const checkAll = document.getElementById('badgeAllCheck');
+            const checkKisah = document.getElementById('badgeKisahCheck');
+            const checkFilm = document.getElementById('badgeFilmCheck');
+
+            btnAll.className = "pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 bg-white border-slate-200 font-bold text-slate-800 flex items-center justify-between transition";
+            btnKisah.className = "pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 bg-white border-slate-200 font-bold text-slate-800 flex items-center justify-between transition";
+            btnFilm.className = "pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 bg-white border-slate-200 font-bold text-slate-800 flex items-center justify-between transition";
+
+            checkAll.classList.add('opacity-0');
+            checkKisah.classList.add('opacity-0');
+            checkFilm.classList.add('opacity-0');
+
+            if (pkg === 'all') {
+                btnAll.className = "pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 border-amber-400 bg-amber-50 font-bold text-slate-800 flex items-center justify-between transition";
+                checkAll.classList.remove('opacity-0');
+            } else if (pkg === 'kisah') {
+                btnKisah.className = "pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 border-sky-400 bg-sky-50 font-bold text-slate-800 flex items-center justify-between transition";
+                checkKisah.classList.remove('opacity-0');
+            } else if (pkg === 'film') {
+                btnFilm.className = "pkg-btn btn-touch text-left p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-50 font-bold text-slate-800 flex items-center justify-between transition";
+                checkFilm.classList.remove('opacity-0');
+            }
+        }
+
+        /* ================= GAME FLOW LOGIC ================= */
+        function startGame() {
+            playSound('click');
+            const nameInput = document.getElementById('playerName').value.trim();
+            const playerName = nameInput !== "" ? nameInput : "Pejuang Kesabaran";
+            document.getElementById('resPlayerName').innerText = playerName;
+            document.getElementById('certName').innerText = playerName;
+
+            // Filter Dataset based on package selection
+            if (selectedPackageMode === 'kisah') {
+                activeQuizQuestions = fullQuizDataset.filter(q => q.source === "Kisah Nabi Nuh a.s.");
+            } else if (selectedPackageMode === 'film') {
+                activeQuizQuestions = fullQuizDataset.filter(q => q.source === "Film Kapal Kesabaran");
+            } else {
+                activeQuizQuestions = [...fullQuizDataset];
+            }
+
+            // Reset game states
+            currentQuestionIndex = 0;
+            score = 0;
+            comboStreak = 0;
+            userAnswers = [];
+            
+            // Screen Transitions
+            document.getElementById('screenLobby').classList.add('hidden');
+            document.getElementById('screenResult').classList.add('hidden');
+            document.getElementById('screenQuiz').classList.remove('hidden');
+            document.getElementById('screenQuiz').classList.add('flex');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = activeQuizQuestions[currentQuestionIndex];
+
+            // Header info updates
+            document.getElementById('qCurrent').innerText = currentQuestionIndex + 1;
+            document.getElementById('qTotal').innerText = activeQuizQuestions.length;
+            document.getElementById('qNumBadge').innerText = currentQuestionIndex + 1;
+
+            // Source & Cognitive Badges
+            document.getElementById('badgeSource').innerText = q.source === "Kisah Nabi Nuh a.s." ? "📖 Kisah Nabi Nuh a.s." : "🎬 Film Kapal Kesabaran";
+            document.getElementById('badgeCognitive').innerText = q.cognitive;
+
+            document.getElementById('scoreText').innerText = score;
+            document.getElementById('questionText').innerText = q.question;
+
+            // Ark Progress Movement
+            const progressPercent = ((currentQuestionIndex) / activeQuizQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = progressPercent + '%';
+            document.getElementById('arkIcon').style.left = `calc(${progressPercent}% - 12px)`;
+
+            // Reset Hint & Feedback
+            document.getElementById('hintText').innerText = q.hint;
+            document.getElementById('hintBox').classList.add('hidden');
+            document.getElementById('feedbackBox').classList.add('hidden');
+
+            // Options Rendering
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const prefixes = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `btn-option btn-touch w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-400 font-semibold text-slate-800 shadow-sm flex items-start space-x-3 transition transform active:scale-98`;
+                btn.onclick = () => selectOption(idx);
+                btn.innerHTML = `
+                    <span class="font-fredoka font-bold text-amber-900 bg-amber-100 border border-amber-300 w-7 h-7 rounded-xl flex items-center justify-center shrink-0 text-xs md:text-sm mt-0.5">${prefixes[idx]}</span>
+                    <span class="leading-relaxed flex-grow text-xs md:text-sm font-medium">${opt}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            updateComboUI();
+        }
+
+        function toggleHint() {
+            playSound('click');
+            const hintBox = document.getElementById('hintBox');
+            hintBox.classList.toggle('hidden');
+        }
+
+        function selectOption(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuizQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+
+            userAnswers.push({
+                questionId: q.id,
+                source: q.source,
+                category: q.category,
+                cognitive: q.cognitive,
+                selected: selectedIndex,
+                correct: q.correct,
+                isCorrect: isCorrect
+            });
+
+            const optionButtons = document.querySelectorAll('.btn-option');
+            optionButtons.forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                playSound('correct');
+                comboStreak++;
+                const bonusScore = 5 + (comboStreak > 1 ? (comboStreak - 1) * 2 : 0);
+                score += bonusScore;
+
+                optionButtons[selectedIndex].classList.remove('bg-white', 'border-slate-200');
+                optionButtons[selectedIndex].classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'ring-2', 'ring-emerald-300');
+
+                showFeedback(true, `+${bonusScore} Poin! Jawaban Tepat!`, q.feedback);
+            } else {
+                playSound('wrong');
+                comboStreak = 0;
+
+                optionButtons[selectedIndex].classList.remove('bg-white', 'border-slate-200');
+                optionButtons[selectedIndex].classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+
+                optionButtons[q.correct].classList.remove('bg-white', 'border-slate-200');
+                optionButtons[q.correct].classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+
+                showFeedback(false, "Kurang Tepat, Mari Pelajari Hikmahnya", q.feedback);
+            }
+
+            document.getElementById('scoreText').innerText = score;
+            updateComboUI();
+        }
+
+        function updateComboUI() {
+            const comboContainer = document.getElementById('comboContainer');
+            if (comboStreak >= 2) {
+                comboContainer.classList.remove('hidden');
+                comboContainer.classList.add('flex');
+                document.getElementById('comboText').innerText = `${comboStreak}x Streak!`;
+            } else {
+                comboContainer.classList.add('hidden');
+                comboContainer.classList.remove('flex');
+            }
+        }
+
+        function showFeedback(isCorrect, title, text) {
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackText = document.getElementById('feedbackText');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+            
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300');
+                feedbackIcon.innerText = '✅';
+                feedbackTitle.className = 'font-fredoka font-bold text-base md:text-lg text-emerald-900 mb-1';
+            } else {
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-300');
+                feedbackIcon.innerText = '💡';
+                feedbackTitle.className = 'font-fredoka font-bold text-base md:text-lg text-rose-900 mb-1';
+            }
+
+            feedbackTitle.innerText = title;
+            feedbackText.innerText = text;
+
+            setTimeout(() => {
+                feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestionIndex++;
+            if (currentQuestionIndex < activeQuizQuestions.length) {
+                loadQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        /* ================= GAME OVER & EVALUATION ================= */
+        function finishGame() {
+            playSound('fanfare');
+
+            // 100% progress line
+            document.getElementById('progressFill').style.width = '100%';
+            document.getElementById('arkIcon').style.left = 'calc(100% - 20px)';
+
+            document.getElementById('screenQuiz').classList.add('hidden');
+            document.getElementById('screenResult').classList.remove('hidden');
+
+            const total = activeQuizQuestions.length;
+            const correctCount = userAnswers.filter(a => a.isCorrect).length;
+            document.getElementById('resScore').innerText = score;
+            document.getElementById('resCorrect').innerText = `${correctCount} / ${total}`;
+
+            const percent = Math.round((correctCount / total) * 100);
+
+            let starsHTML = '';
+            let badgeTitle = '';
+            let emojiResult = '🏆';
+            let reflectionMsg = '';
+
+            if (percent >= 85) {
+                starsHTML = '⭐ ⭐ ⭐';
+                badgeTitle = '🏆 Pejuang Bahtera Sabar (Sangat Baik)';
+                emojiResult = '👑';
+                reflectionMsg = '"Subhanallah! Kamu berhasil meneladani 5 sifat mulia Nabi Nuh a.s. (Sabar, Taat, Bertanggung jawab, Pantang menyerah, dan Tawakal). Teruskan kebiasaan baik ini!"';
+            } else if (percent >= 60) {
+                starsHTML = '⭐ ⭐ ⚪';
+                badgeTitle = '⛵ Sahabat Teladan Nuh (Baik)';
+                emojiResult = '🌟';
+                reflectionMsg = '"Alhamdulillah! Hasilmu sudah bagus. Teruslah berlatih dan meneladani kesabaran serta ketaatan Nabi Nuh a.s. dalam belajar sehari-hari."';
+            } else {
+                starsHTML = '⭐ ⚪ ⚪';
+                badgeTitle = '🌱 Murid Pembelajar PAI (Perlu Latihan)';
+                emojiResult = '📖';
+                reflectionMsg = '"Jangan berkecil hati! Seperti pesan Pak Budi di film Animasi, kita tidak boleh mudah menyerah. Ayo ulas pembahasan dan coba lagi ya!"';
+            }
+
+            document.getElementById('starsContainer').innerHTML = starsHTML;
+            document.getElementById('resBadge').innerText = badgeTitle;
+            document.getElementById('certBadge').innerText = badgeTitle;
+            document.getElementById('resultEmoji').innerText = emojiResult;
+            document.getElementById('reflectionText').innerText = reflectionMsg;
+            document.getElementById('certScore').innerText = Math.round((score / (total * 5)) * 100);
+
+            // Category Breakdown Stats (Kisah, Film, Sikap)
+            const countKisah = activeQuizQuestions.filter(q => q.category === 'Kisah').length;
+            const countFilm = activeQuizQuestions.filter(q => q.category === 'Film').length;
+            const countSikap = activeQuizQuestions.filter(q => q.category === 'Sikap').length;
+
+            const correctKisah = userAnswers.filter(a => a.isCorrect && a.category === 'Kisah').length;
+            const correctFilm = userAnswers.filter(a => a.isCorrect && a.category === 'Film').length;
+            const correctSikap = userAnswers.filter(a => a.isCorrect && a.category === 'Sikap').length;
+
+            const pKisah = countKisah > 0 ? Math.round((correctKisah / countKisah) * 100) : 100;
+            const pFilm = countFilm > 0 ? Math.round((correctFilm / countFilm) * 100) : 100;
+            const pSikap = countSikap > 0 ? Math.round((correctSikap / countSikap) * 100) : 100;
+
+            document.getElementById('scoreKisah').innerText = `${pKisah}% (${correctKisah}/${countKisah})`;
+            document.getElementById('barKisah').style.width = pKisah + '%';
+
+            document.getElementById('scoreFilm').innerText = `${pFilm}% (${correctFilm}/${countFilm})`;
+            document.getElementById('barFilm').style.width = pFilm + '%';
+
+            document.getElementById('scoreSikap').innerText = `${pSikap}% (${correctSikap}/${countSikap})`;
+            document.getElementById('barSikap').style.width = pSikap + '%';
+        }
+
+        /* ================= MODAL & REVIEW FUNCTIONS ================= */
+        function showReviewModal() {
+            playSound('click');
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+
+            activeQuizQuestions.forEach((q, idx) => {
+                const uAns = userAnswers[idx] || { selected: -1, isCorrect: false };
+                const userChoiceText = uAns.selected >= 0 ? q.options[uAns.selected] : 'Tidak dijawab';
+                const correctChoiceText = q.options[q.correct];
+
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border ${uAns.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`;
+                item.innerHTML = `
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-fredoka font-bold text-slate-800">Soal ${idx + 1} (${q.cognitive} • ${q.source})</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-full ${uAns.isCorrect ? 'bg-emerald-200 text-emerald-800' : 'bg-rose-200 text-rose-800'}">
+                            ${uAns.isCorrect ? 'BENAR' : 'SALAH'}
+                        </span>
+                    </div>
+                    <p class="font-medium text-slate-800 mb-2">${q.question}</p>
+                    <div class="text-xs space-y-1 mb-2">
+                        <p class="${uAns.isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-700'}">
+                            Jawabanmu: ${userChoiceText}
+                        </p>
+                        ${!uAns.isCorrect ? `<p class="text-emerald-800 font-bold">Jawaban Tepat: ${correctChoiceText}</p>` : ''}
+                    </div>
+                    <div class="bg-white/90 p-2.5 rounded-xl text-xs text-slate-700 border border-slate-200">
+                        <strong>💡 Hikmah PAI:</strong> ${q.feedback}
+                    </div>
+                `;
+                reviewList.appendChild(item);
+            });
+
+            document.getElementById('modalReview').classList.remove('hidden');
+        }
+
+        function closeReviewModal() {
+            playSound('click');
+            document.getElementById('modalReview').classList.add('hidden');
+        }
+
+        function generateCertificate() {
+            playSound('click');
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('certDate').innerText = dateStr;
+            document.getElementById('modalCert').classList.remove('hidden');
+        }
+
+        function closeCertModal() {
+            playSound('click');
+            document.getElementById('modalCert').classList.add('hidden');
+        }
+
+        function restartGame() {
+            playSound('click');
+            document.getElementById('screenResult').classList.add('hidden');
+            document.getElementById('screenLobby').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
